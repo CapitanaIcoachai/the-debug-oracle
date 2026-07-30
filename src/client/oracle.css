@@ -1,0 +1,306 @@
+/* Debug Oracle — styles namespaced under .debug-oracle to avoid clashing with
+   Tailwind utilities or other Devvit templates (lesson from prior wide-selector bugs). */
+
+.debug-oracle {
+  --do-ink: #f4edde;
+  --do-bg: #080e1a;
+  --do-on: #5ce0a8;
+  --do-off: #e06b5c;
+  min-height: 100vh;
+  background: var(--do-bg);
+  color: var(--do-ink);
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.do-nebula {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(20, 80, 60, 0.4), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 55%, rgba(20, 60, 140, 0.5), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 80%, rgba(140, 40, 40, 0.3), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 35% 55%, rgba(30, 90, 130, 0.4), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 70% 20%, rgba(60, 200, 140, 0.15), transparent 45%),
+    linear-gradient(180deg, #060a14, #0a1225 30%, #0f1a2e 60%, #0d1020);
+}
+
+.do-wrap {
+  position: relative;
+  z-index: 2;
+  padding: 24px 16px 40px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.do-title {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  color: var(--do-on);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  text-shadow: 0 0 30px rgba(92, 224, 168, 0.15);
+}
+
+.do-sub {
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.4;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  font-family: 'DM Mono', monospace;
+}
+
+.do-deck-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.do-card-back {
+  width: 52px;
+  height: 76px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1c2f58, #0f1a2e);
+  border: 1.5px solid var(--do-on);
+  transition: 0.3s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--do-on);
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+}
+
+.do-card-back:active {
+  transform: scale(0.95);
+}
+
+.do-card-back.used {
+  opacity: 0.15;
+  border-style: dashed;
+  cursor: default;
+}
+
+.do-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #9fe8c8;
+  opacity: 0.7;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 20px;
+}
+
+.do-hint.pulse {
+  animation: do-pulse 2s infinite;
+}
+
+@keyframes do-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.do-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.do-slot {
+  min-height: 70px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(92, 224, 168, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  gap: 2px;
+}
+
+.do-slot .si {
+  font-size: 18px;
+  opacity: 0.15;
+}
+.do-slot .sl {
+  font-size: 9px;
+  color: #9fe8c8;
+  opacity: 0.18;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-family: 'DM Mono', monospace;
+}
+.do-slot .ss {
+  font-size: 8px;
+  opacity: 0.1;
+}
+
+.do-drawn {
+  border-radius: 12px;
+  overflow: hidden;
+  animation: do-cin 0.5s ease-out;
+}
+.do-drawn.on {
+  background: rgba(20, 50, 42, 0.85);
+  border: 1.5px solid var(--do-on);
+}
+.do-drawn.off {
+  background: rgba(50, 22, 22, 0.85);
+  border: 1.5px solid var(--do-off);
+}
+
+@keyframes do-cin {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.do-drawn .ch {
+  padding: 10px 12px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.do-drawn .cp {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-family: 'DM Mono', monospace;
+}
+.do-drawn .cn {
+  font-size: 14px;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+}
+.do-drawn.on .cp,
+.do-drawn.on .cn {
+  color: var(--do-on);
+}
+.do-drawn.off .cp,
+.do-drawn.off .cn {
+  color: var(--do-off);
+}
+
+.do-drawn .cb2 {
+  padding: 3px 12px;
+}
+.do-drawn .ck {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'DM Mono', monospace;
+}
+.do-drawn .ct {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.do-drawn.on .ct {
+  color: rgba(92, 224, 168, 0.5);
+}
+.do-drawn.off .ct {
+  color: rgba(224, 107, 92, 0.5);
+}
+
+.do-drawn .cq {
+  padding: 5px 12px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+.do-drawn .cq p {
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.8;
+  margin: 0;
+}
+.do-drawn .ca {
+  padding: 6px 12px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+.do-drawn.on .ca {
+  background: rgba(92, 224, 168, 0.02);
+}
+.do-drawn.off .ca {
+  background: rgba(224, 107, 92, 0.02);
+}
+.do-drawn .ca p {
+  font-size: 9px;
+  line-height: 1.3;
+  margin: 0;
+  font-style: italic;
+}
+.do-drawn.on .ca p {
+  color: #9fe8c8;
+}
+.do-drawn.off .ca p {
+  color: #e8a99f;
+}
+
+.do-rbox {
+  background: rgba(28, 47, 88, 0.2);
+  border: 1px solid rgba(92, 224, 168, 0.1);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  animation: do-cin 0.8s ease-out;
+}
+.do-rbox .rt {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--do-on);
+  text-align: center;
+  margin-bottom: 12px;
+  font-family: 'DM Mono', monospace;
+}
+.do-rbox .rx {
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  opacity: 0.85;
+  font-family: 'DM Mono', monospace;
+}
+
+.do-btn-reset {
+  display: block;
+  margin: 0 auto 20px;
+  background: transparent;
+  border: 1px solid rgba(92, 224, 168, 0.25);
+  color: #9fe8c8;
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+}
+
+.do-footer {
+  text-align: center;
+  opacity: 0.15;
+  font-size: 9px;
+  letter-spacing: 3px;
+  padding-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+}
