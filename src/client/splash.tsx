@@ -31,6 +31,9 @@ export const Splash = () => {
         >
           DRAW YOUR STACK TRACE
         </button>
+        <div className="do-footer" style={{ marginTop: '20px' }}>
+          CAPITAN AI
+        </div>
       </div>
     </div>
   );
