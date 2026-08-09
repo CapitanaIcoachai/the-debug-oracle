@@ -186,7 +186,12 @@ The shuffle and the reading run entirely on the client; the server exists only t
 Card content, game design, and the ON/OFF reading mechanic: **Daniele Poerio**, 2026 — part of the
 [Capitan AI](https://capitan-ai.com) ecosystem.
 
-Scaffolded from Reddit's official Devvit React starter template (`src/server` plumbing, build
-tooling, `.github/`, base `LICENSE`) — see [LICENSE](LICENSE) (BSD-3-Clause, © Reddit Inc.) for
-that portion. The card deck, game design, and client UI (`src/client/`) are original work
-© Daniele Poerio.
+**Licence: MIT** — see [LICENSE](LICENSE). That covers the card deck, the game and its ON/OFF
+reading mechanic, the client UI (`src/client/`), and the documentation.
+
+One exception, and it is a real one rather than a formality. This project was scaffolded from
+Reddit's official Devvit React starter template, and the parts still standing on that template —
+the `src/server` plumbing, the type declarations, and the build and repository tooling — remain
+under the template's BSD-3-Clause licence, © Reddit Inc. Those files are listed one by one in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), together with the full licence text, so you can
+tell which is which without reading the diff.
